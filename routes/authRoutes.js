@@ -4,7 +4,9 @@ const {
     registerUser,
     loginUser,
     getMe,
-    logoutUser
+    logoutUser,
+    updateProfile
+
 
 } = require("../controllers/authController");
 
@@ -18,5 +20,6 @@ router.post("/login", loginUser);
 
 router.get("/me", protect, getMe);
 router.post("/logout", logoutUser);
+router.put("/update-profile", protect, updateProfile);
 
 module.exports = router;

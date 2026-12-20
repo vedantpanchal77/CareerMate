@@ -6,6 +6,8 @@ const cookieParser = require('cookie-parser');
 // for parsing cookies, jwt token access.
 
 const authRoutes = require("./routes/authRoutes");
+const jobRoutes = require("./routes/jobRoutes");
+
 dotenv.config();
 
 const app = express();
@@ -21,11 +23,17 @@ app.use(cors({
     origin: "http://localhost:5173",
     credentials: true
 }));
+// This allows the browser to include credentials in cross-origin requests.
 
+// For example:
+// - Cookies
+// - Authentication cookies
+// - Session information
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
 // url becomes http://localhost:5000/api/auth/register
+app.use("/api/jobs", jobRoutes);
 
 
 // // Test route
