@@ -7,6 +7,7 @@ const cookieParser = require('cookie-parser');
 
 const authRoutes = require("./routes/authRoutes");
 const jobRoutes = require("./routes/jobRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
 
 dotenv.config();
 
@@ -34,7 +35,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 // url becomes http://localhost:5000/api/auth/register
 app.use("/api/jobs", jobRoutes);
-
+app.use("/api/applications", applicationRoutes);
 
 // // Test route
 // app.get("/", (req, res) => {
